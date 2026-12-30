@@ -1,0 +1,7 @@
+Metric,Value
+Test PR-AUC,0.9999931052161452
+Test ROC-AUC,0.9999999057846275
+True Negatives,121923.0
+False Positives,3.0
+False Negatives,2.0
+True Positives,1652.0
