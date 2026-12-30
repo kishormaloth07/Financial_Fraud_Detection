@@ -1,188 +1,75 @@
-\# Financial Transaction Intelligence – Behavioural Fraud Detection
+# Financial Transaction Intelligence – Behavioural Fraud Detection
 
+## Project Overview
 
+A machine learning project designed to detect potentially fraudulent financial transactions using transaction behaviour, account balances, and engineered financial indicators.
 
-\## Project Overview
+The project uses the PaySim synthetic mobile money transaction dataset.
 
-A machine learning project designed to identify potentially fraudulent financial transactions using transaction behaviour, account balances, and engineered financial indicators.
+## Dataset
 
+- Total transactions: 6,362,620
+- Normal transactions: 6,354,407
+- Fraudulent transactions: 8,213
+- Fraud percentage: 0.1291%
+- Dataset: PaySim synthetic financial transactions
 
+## Project Workflow
 
-The project uses the PaySim synthetic mobile money transaction dataset to explore fraud patterns, engineer predictive features, train classification models, and evaluate their performance.
+1. Data loading and exploratory data analysis.
+2. Missing-value and duplicate checks.
+3. Fraud pattern analysis.
+4. Feature engineering.
+5. Categorical encoding.
+6. Logistic Regression baseline.
+7. Random Forest classification.
+8. Chronological model evaluation.
+9. Feature importance analysis.
 
+## Feature Engineering
 
+Created the following features:
 
-\## Dataset
+- Amount-to-balance ratio.
+- Sender balance zero indicator.
+- Encoded transaction types.
 
-\- Dataset: PaySim Financial Transactions
+The final model uses 11 input features.
 
-\- Total transactions: 6,362,620
+## Machine Learning Models
 
-\- Normal transactions: 6,354,407
+- Logistic Regression
+- Random Forest Classifier
 
-\- Fraudulent transactions: 8,213
+The chronological Random Forest was trained on 6,082,007 transactions.
 
-\- Fraud percentage: 0.1291%
-
-\- Dataset format: CSV
-
-
-
-\*\*Note:\*\* PaySim is a synthetic dataset, not real customer transaction data.
-
-
-
-\## Project Workflow
-
-1\. Data loading and exploratory data analysis.
-
-2\. Missing-value and duplicate checks.
-
-3\. Fraud distribution and transaction-type analysis.
-
-4\. Feature engineering using transaction amounts and account balances.
-
-5\. Categorical encoding of transaction types.
-
-6\. Logistic Regression baseline model.
-
-7\. Random Forest classification.
-
-8\. Random-split and chronological evaluation.
-
-9\. Model performance analysis and feature importance.
-
-
-
-\## Feature Engineering
-
-The project developed financial indicators including:
-
-\- Amount-to-balance ratio.
-
-\- Sender balance zero indicator.
-
-\- Transaction-type encoding.
-
-
-
-The final model uses 11 selected input features.
-
-
-
-\## Machine Learning Models
-
-\- Logistic Regression (baseline)
-
-\- Random Forest Classifier
-
-
-
-The Random Forest chronological model was trained using 6,082,007 transactions.
-
-
-
-\## Chronological Test Results
-
-
+## Chronological Test Results
 
 | Metric | Result |
-
 |---|---:|
-
 | PR-AUC | 0.999993 |
-
 | ROC-AUC | 0.9999999 |
-
 | True Positives | 1,652 |
-
 | True Negatives | 121,923 |
-
 | False Positives | 3 |
-
 | False Negatives | 2 |
 
+Test transactions: 123,580.
 
+## Technologies Used
 
-Test dataset size: 123,580 transactions, including 1,654 fraudulent transactions.
+- Python
+- Pandas
+- NumPy
+- Matplotlib
+- Seaborn
+- Scikit-learn
+- Jupyter Notebook
 
+## Limitations
 
+PaySim is a synthetic dataset and does not represent real customer transactions. The exceptionally high model scores may reflect patterns specific to the simulation. Real-world deployment would require independent testing on actual transaction data.
 
-The chronological test set contains later time periods than the training and validation sets.
+## Conclusion
 
-
-
-\## Technologies Used
-
-\- Python
-
-\- Pandas
-
-\- NumPy
-
-\- Matplotlib
-
-\- Seaborn
-
-\- Scikit-learn
-
-\- Jupyter Notebook
-
-
-
-\## Project Structure
-
-```text
-
-Financial\_Fraud\_Intelligence/
-
-│
-
-├── data/
-
-│   └── raw/
-
-│       └── paysim.csv
-
-│
-
-├── notebooks/
-
-│   └── 01\_data\_understanding.ipynb
-
-│
-
-├── models/
-
-│   └── chronological\_random\_forest.joblib
-
-│
-
-├── results/
-
-│   ├── chronological\_test\_results.csv
-
-│   └── feature\_importance.csv
-
-│
-
-└── README.md
-
-```
-
-
-
-\## Limitations
-
-\- The dataset is synthetic and may not represent real-world fraud behaviour.
-
-\- Very high evaluation scores should be interpreted in the context of PaySim's simulated transaction patterns.
-
-\- Real-world deployment would require testing on independent, real transaction data and monitoring for changing fraud patterns.
-
-
-
-\## Conclusion
-
-This project demonstrates an end-to-end machine learning workflow for financial fraud detection, including exploratory analysis, feature engineering, imbalanced classification, chronological model evaluation, and model persistence.
-
+This project demonstrates an end-to-end machine learning workflow involving exploratory data analysis, feature engineering, fraud classification, chronological evaluation, and model persistence.
